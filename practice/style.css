@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f3f8f6;
+  color: #18372e;
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 8vw, 5rem) 1.25rem;
+}
+
+.label, summary { color: #21624f; }
+.label { font-weight: 600; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; }
+h2 { margin: 0 0 .75rem; font-size: 1.35rem; }
+
+section {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid #bfd4cb;
+  border-radius: .75rem;
+  background: white;
+}
+
+summary { cursor: pointer; width: fit-content; }
+summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+details p { margin-bottom: 0; }
