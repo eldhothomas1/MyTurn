@@ -3,27 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Speaking practice · MyTurn</title>
+  <title>MyTurn · Speaking practice</title>
   <link rel="stylesheet" href="style.css">
+  <script src="practice.js" defer></script>
 </head>
 <body>
   <main>
     <p class="label">MyTurn / Speaking practice</p>
-    <h1>Talk about your day</h1>
-    <p>Try answering each question out loud in Malayalam. One sentence is enough.</p>
+    <h1>What did you want to say?</h1>
+    <p>Think of a recent conversation. Try saying your reply in Malayalam before you listen.</p>
     <section>
-      <h2 lang="ml">ഇന്ന് എന്താണ് കഴിച്ചത്?</h2>
-      <details>
-        <summary>English hint</summary>
-        <p>What did you eat today?</p>
-      </details>
-    </section>
-    <section>
-      <h2 lang="ml">ഇന്ന് എന്താണ് പഠിച്ചത്?</h2>
-      <details>
-        <summary>English hint</summary>
-        <p>What did you learn today?</p>
-      </details>
+      <label for="phrase">Your reply in English</label>
+      <input id="phrase" value="I'll call you later.">
+      <button id="listen" type="button">Hear the Malayalam example</button>
+      <p id="status" role="status"></p>
+      <label for="clip">Use your own reference audio</label>
+      <p id="tip">For a different phrase, choose a clip of someone saying your reply in Malayalam.</p>
+      <input id="clip" type="file" accept="audio/*" aria-describedby="tip">
+      <audio id="player" controls hidden></audio>
     </section>
   </main>
 </body>

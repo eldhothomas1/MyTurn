@@ -13,10 +13,10 @@ main {
   padding: clamp(2rem, 8vw, 5rem) 1.25rem;
 }
 
-.label, summary { color: #21624f; }
+.label { color: #21624f; }
 .label { font-weight: 600; }
 h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; }
-h2 { margin: 0 0 .75rem; font-size: 1.35rem; }
+
 
 section {
   margin-top: 1.25rem;
@@ -26,6 +26,10 @@ section {
   background: white;
 }
 
-summary { cursor: pointer; width: fit-content; }
-summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-details p { margin-bottom: 0; }
+label { display: block; font-weight: 600; }
+input, button { font: inherit; max-width: 100%; }
+#phrase { display: block; width: 100%; margin: .5rem 0 1rem; padding: .5rem; }
+button { padding: .45rem .8rem; cursor: pointer; }
+button:disabled { cursor: default; }
+#tip { margin: .25rem 0 .75rem; }
+audio:not([hidden]) { display: block; margin-top: 1rem; width: 100%; }
