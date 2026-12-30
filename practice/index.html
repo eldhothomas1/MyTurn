@@ -2,26 +2,51 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MyTurn · Speaking practice</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MyTurn · Malayalam speaking practice</title>
   <link rel="stylesheet" href="style.css">
+  <script src="phrases.js" defer></script>
+  <script src="storage.js" defer></script>
+  <script src="recorder.js" defer></script>
   <script src="practice.js" defer></script>
 </head>
 <body>
-  <main>
-    <p class="label">MyTurn / Speaking practice</p>
-    <h1>What did you want to say?</h1>
-    <p>Think of a recent conversation. Try saying your reply in Malayalam before you listen.</p>
-    <section>
-      <label for="phrase">Your reply in English</label>
-      <input id="phrase" value="I'll call you later.">
-      <button id="listen" type="button">Hear the Malayalam example</button>
-      <p id="status" role="status"></p>
-      <label for="clip">Use your own reference audio</label>
-      <p id="tip">For a different phrase, choose a clip of someone saying your reply in Malayalam.</p>
-      <input id="clip" type="file" accept="audio/*" aria-describedby="tip">
-      <audio id="player" controls hidden></audio>
-    </section>
-  </main>
+<main>
+  <header><span class="label">MyTurn / Malayalam</span><h1>Your turn to speak.</h1>
+  <p>Practice the things you wanted to say on your last call home.</p></header>
+  <section aria-labelledby="practice-title">
+    <div class="row"><h2 id="practice-title">Practice</h2><span id="due"></span></div>
+    <label for="cards">Choose a reply</label><select id="cards"></select>
+    <p class="label" id="scene"></p><h3 id="cue"></h3>
+    <p>Try saying it aloud before checking the example.</p>
+    <button id="record" type="button">Record my reply</button>
+    <p id="mic-status" role="status"></p>
+    <audio id="attempt" aria-label="Your reply" controls hidden></audio>
+    <details id="answer"><summary>Check the example</summary>
+      <p id="hint"></p><button id="speak" type="button">Hear Malayalam</button>
+      <p id="voice-status" role="status"></p>
+      <audio id="reference" aria-label="Reference recording" controls hidden></audio>
+    </details>
+    <p>How did that feel?</p>
+    <div class="row"><button id="again">Practice again</button><button id="got">Got it</button><button id="next">Next due reply</button></div>
+    <p id="review-status" role="status"></p>
+  </section>
+  <section><h2>Add a reply</h2>
+    <form id="add">
+      <label for="english">What did you want to say in English?</label>
+      <input id="english" required maxlength="200" placeholder="Save me some for tomorrow.">
+      <label for="context">When would you say it? (optional)</label>
+      <input id="context" maxlength="160" placeholder="Calling home after dinner">
+      <label for="sound">Malayalam reference clip (optional)</label>
+      <input type="file" id="sound" accept="audio/*">
+      <label for="roman">How it sounds, in English letters (optional)</label>
+      <input id="roman" maxlength="240" placeholder="A reminder in your own words">
+      <button>Save reply</button>
+    </form>
+    <p id="save-status" role="status"></p>
+    <button id="remove" hidden>Delete selected personal reply</button>
+  </section>
+  <footer>Personal replies and references stay in this browser. Your practice recording is temporary.</footer>
+</main>
 </body>
 </html>
