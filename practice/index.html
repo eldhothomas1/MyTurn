@@ -6,6 +6,7 @@
   <title>MyTurn · Malayalam speaking practice</title>
   <link rel="stylesheet" href="style.css">
   <script src="phrases.js" defer></script>
+  <script src="phrasebook.js" defer></script>
   <script src="storage.js" defer></script>
   <script src="recorder.js" defer></script>
   <script src="practice.js" defer></script>
@@ -13,7 +14,8 @@
 <body>
 <main>
   <header><span class="label">MyTurn / Malayalam</span><h1>Your turn to speak.</h1>
-  <p>Practice the things you wanted to say on your last call home.</p></header>
+  <p>Practice the things you wanted to say on your last call home.</p>
+  <a href="#english">How do I say something new?</a></header>
   <section aria-labelledby="practice-title">
     <div class="row"><h2 id="practice-title">Practice</h2><span id="due"></span></div>
     <label for="cards">Choose a reply</label><select id="cards"></select>
@@ -23,7 +25,11 @@
     <p id="mic-status" role="status"></p>
     <audio id="attempt" aria-label="Your reply" controls hidden></audio>
     <details id="answer"><summary>Check the example</summary>
-      <p id="hint"></p><button id="speak" type="button">Hear Malayalam</button>
+      <p id="hint"></p>
+      <div class="row" id="playback" hidden>
+        <button id="speak" type="button">Hear Malayalam</button>
+        <button id="slow" type="button">Play slowly</button>
+      </div>
       <p id="voice-status" role="status"></p>
       <audio id="reference" aria-label="Reference recording" controls hidden></audio>
     </details>
@@ -31,22 +37,32 @@
     <div class="row"><button id="again">Practice again</button><button id="got">Got it</button><button id="next">Next due reply</button></div>
     <p id="review-status" role="status"></p>
   </section>
-  <section><h2>Add a reply</h2>
+  <section><h2>How do I say it?</h2>
     <form id="add">
       <label for="english">What did you want to say in English?</label>
-      <input id="english" required maxlength="200" placeholder="Save me some for tomorrow.">
+      <input id="english" list="examples" autocomplete="off" required maxlength="200" placeholder="Save me some for tomorrow.">
+      <datalist id="examples"></datalist>
+      <p id="tip">Choose a built-in phrase or type your own sentence.</p>
       <label for="context">When would you say it? (optional)</label>
       <input id="context" maxlength="160" placeholder="Calling home after dinner">
+      <button type="button" id="translate" hidden>Translate with local Ollama</button>
+      <p id="translation-status" role="status"></p>
+      <div id="suggestion" hidden>
+        <p id="pronunciation"></p>
+        <button type="button" id="preview">Listen</button>
+        <button type="button" id="preview-slow">Listen slowly</button>
+        <p id="preview-status" role="status"></p>
+      </div>
       <label for="sound">Malayalam reference clip (optional)</label>
       <input type="file" id="sound" accept="audio/*">
-      <label for="roman">How it sounds, in English letters (optional)</label>
-      <input id="roman" maxlength="240" placeholder="A reminder in your own words">
-      <button>Save reply</button>
+      <label for="roman">Your own pronunciation hint (optional)</label>
+      <input id="roman" maxlength="600" placeholder="Overrides the suggested hint">
+      <button type="submit" id="save">Save reply</button>
     </form>
     <p id="save-status" role="status"></p>
     <button id="remove" hidden>Delete selected personal reply</button>
   </section>
-  <footer>Personal replies and references stay in this browser. Your practice recording is temporary.</footer>
+  <footer>Replies and reference clips are saved in this browser. Optional translation sends only your English reply and context to Ollama on this computer. Practice recordings are temporary.</footer>
 </main>
 </body>
 </html>

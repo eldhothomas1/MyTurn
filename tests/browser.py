@@ -12,6 +12,7 @@ def exercise(page, url):
     page.goto(url)
     expect(page.locator("#due")).to_have_text("5 due")
     page.locator("#english").fill("Save me some for tomorrow.")
+    expect(page.locator("#pronunciation")).to_contain_text("Naalathekku")
     page.locator("#context").fill("Dinner")
     clip = io.BytesIO()
     with wave.open(clip, "wb") as wav:
@@ -25,6 +26,7 @@ def exercise(page, url):
     page.reload()
     page.locator("#cards").select_option(label="Save me some for tomorrow.")
     page.locator("summary").click()
+    expect(page.locator("#hint")).to_contain_text("Naalathekku")
     expect(page.locator("#reference")).to_be_visible()
     page.wait_for_function("document.querySelector('#reference').readyState >= 2")
     page.locator("#record").click()
@@ -43,6 +45,22 @@ def exercise(page, url):
     expect(page.locator("#cards option")).to_have_count(5)
     page.reload()
     expect(page.locator("#cards option")).to_have_count(5)
+
+    page.locator("#english").fill("I already ate.")
+    expect(page.locator("#suggestion")).to_be_visible()
+    page.locator("#english").fill("I got a new job.")
+    expect(page.locator("#suggestion")).to_be_hidden()
+    page.route("**/api/translate", lambda route: route.fulfill(
+        json={"ml": "എനിക്ക് പുതിയ ജോലി കിട്ടി.", "hint": "Enikku puthiya joli kitti."}
+    ))
+    page.locator("#translate").click()
+    expect(page.locator("#pronunciation")).to_have_text("Enikku puthiya joli kitti.")
+    page.locator("#save").click()
+    expect(page.locator("#cue")).to_have_text("I got a new job.")
+    page.reload()
+    page.locator("#cards").select_option(label="I got a new job.")
+    page.locator("summary").click()
+    expect(page.locator("#hint")).to_have_text("Enikku puthiya joli kitti.")
 
 
 if __name__ == "__main__":

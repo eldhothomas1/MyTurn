@@ -13,7 +13,14 @@ input, select, button { max-width: 100%; font: inherit; border: 1px solid #8dad9
 input, select { width: 100%; background: white; color: inherit; }
 button { background: #f1f6f3; color: inherit; cursor: pointer; }
 button:disabled { opacity: .6; cursor: default; }
-#record, form button { background: #205b49; color: white; }
+#record, #save { background: #205b49; color: white; }
+a { color: #205b49; font-weight: 600; }
+#tip { margin: .3rem 0; color: #446254; }
+#suggestion { padding: 1rem; background: #eff6f2; border-radius: .5rem; }
+#pronunciation, #hint { font-size: 1.2rem; font-weight: 600; overflow-wrap: anywhere; }
+#pronunciation { margin: 0; }
+#cue, #scene { overflow-wrap: anywhere; }
+#english { scroll-margin-top: 6rem; }
 form button { margin-top: 1rem; }
 details { padding: 1rem 0; border-block: 1px solid #d8e2dc; }
 summary { width: fit-content; cursor: pointer; font-weight: 600; }

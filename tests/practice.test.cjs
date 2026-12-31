@@ -1,6 +1,23 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { starters, nextReview, dueReplies } = require("../practice/phrases.js");
+const { examples, findExample, phraseKey } = require("../practice/phrasebook.js");
+
+test("the phrasebook handles apostrophes, spacing and punctuation", () => {
+  const match = findExample("  I’ll   CALL you after class! ", examples);
+  assert.equal(match.hint, "Class kazhinjittu vilikkaam.");
+  assert.equal(findExample("I won't call you after class.", examples), undefined);
+});
+
+test("every built-in reply has a distinct cue and a readable fallback", () => {
+  const phrases = [...starters, ...examples];
+  assert.equal(new Set(phrases.map(p => phraseKey(p.english))).size, phrases.length);
+  for (const phrase of phrases) {
+    assert.match(phrase.ml, /[ക-ഹ]/);
+    assert.match(phrase.hint, /[a-z]/i);
+    assert.doesNotMatch(phrase.hint, /[ക-ഹ]/);
+  }
+});
 
 const day = 86400000;
 
